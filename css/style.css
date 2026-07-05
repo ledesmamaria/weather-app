@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+#contenedorPrincipal {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+h2, h3 {
+    margin-top: 0;
+    color: #2b6777;
+}
+
+#formularioBusqueda {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#formularioBusqueda label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+    margin-top: 8px;
+}
+
+#apiKey,
+#localidad {
+    padding: 10px;
+    font-size: 0.95rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#botonBuscar {
+    margin-top: 14px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+#botonBuscar:hover {
+    transform: translateY(-2px);
+}
+
+#mensajeError {
+    margin-top: 12px;
+    color: #c0392b;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#listaCiudades {
+    padding-left: 0;
+    list-style: none;
+}
+
+#listaCiudades li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: #f0f8fa;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+
+#listaCiudades li:hover {
+    background-color: #d9f0f5;
+}
+
+.texto-vacio {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.iconoTiempo {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+#tiempoActual, #previsionTiempo {
+    margin-top: 10px;
+}
+
+.bloque-prevision {
+    background-color: #f7fbfc;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+}

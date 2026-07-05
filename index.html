@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | Consulta el tiempo por ciudad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+    <h1>🌤️ Weather App</h1>
+
+    <main id="contenedorPrincipal">
+        <section id="zonaBusqueda">
+            <h2>Buscar población</h2>
+            <form id="formularioBusqueda">
+                <label for="apiKey">Tu API Key de Tomorrow.io</label>
+                <input type="text" id="apiKey" placeholder="Pega aquí tu API Key">
+
+                <label for="localidad">Población</label>
+                <input type="text" id="localidad" placeholder="Ej: Madrid">
+
+                <button type="submit" id="botonBuscar">Buscar</button>
+            </form>
+            <div id="mensajeError"></div>
+        </section>
+
+        <section id="zonaListado">
+            <h2>Resultados</h2>
+            <ul id="listaCiudades"></ul>
+        </section>
+
+        <section id="zonaTiempo">
+            <h2>Información meteorológica</h2>
+            <div id="datosCiudad">
+                <p><strong>País:</strong> <span id="pais">—</span></p>
+                <p><strong>Región:</strong> <span id="region">—</span></p>
+                <p><strong>Población:</strong> <span id="poblacion">—</span></p>
+            </div>
+            <div id="tiempoActual">
+                <h3>Tiempo actual</h3>
+                <p class="texto-vacio">Busca una ciudad para ver el tiempo.</p>
+            </div>
+            <div id="previsionTiempo">
+                <h3>Previsión</h3>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
