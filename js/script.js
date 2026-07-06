@@ -1,6 +1,15 @@
 // Guardamos aquí la API Key mientras dura la sesión, se recoge del formulario, nunca del código fuente
 let apiKeyActual = "";
 
+// Iconos SVG de "ojo abierto" / "ojo tachado" (fijos, no dependen de emojis del sistema operativo)
+const ICONO_OJO_ABIERTO = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
+const ICONO_OJO_TACHADO = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12s4 7 11 7c1.6 0 3.02-.36 4.27-.94l.44.44L19 21l1.5-1.5L3.5 2.77 2 4.27zM12 17a5 5 0 0 1-5-5c0-.77.2-1.5.53-2.13l1.5 1.5a3 3 0 0 0 4.1 4.1l1.5 1.5A5 5 0 0 1 12 17zm0-10c7 0 11 7 11 7a13.5 13.5 0 0 1-2.55 3.35l-1.44-1.44A11.6 11.6 0 0 0 21 12s-4-7-9-7c-.9 0-1.75.13-2.55.36L8.1 4.02A12.9 12.9 0 0 1 12 3.5V3z"/></svg>';
+
+// Bloque de HTML reutilizable para mostrar el spinner de carga con un mensaje
+function crearHtmlCargando(mensaje) {
+    return `<p class="spinner-carga">${mensaje}</p>`;
+}
+
 // Diccionario con todos los códigos de tiempo de Tomorrow.io: texto e icono (emoji) para cada uno
 const INFO_TIEMPO = {
     0: { texto: "Desconocido", icono: "❓" },
@@ -54,9 +63,24 @@ function buscarPrevisionMasCercanaA(listaPrevisiones, horasObjetivo) {
 }
 
 $(function () {
+    $("#botonMostrarClave").html(ICONO_OJO_ABIERTO);
     $("#formularioBusqueda").on("submit", gestionarBusqueda);
     $("#listaCiudades").on("click", "li", seleccionarCiudad);
+    $("#botonMostrarClave").on("click", alternarVisibilidadClave);
 });
+
+function alternarVisibilidadClave() {
+    let campoClave = $("#apiKey");
+    let mostrandoAhora = campoClave.attr("type") === "text";
+
+    if (mostrandoAhora) {
+        campoClave.attr("type", "password");
+        $("#botonMostrarClave").html(ICONO_OJO_ABIERTO).removeClass("mostrando");
+    } else {
+        campoClave.attr("type", "text");
+        $("#botonMostrarClave").html(ICONO_OJO_TACHADO).addClass("mostrando");
+    }
+}
 
 function gestionarBusqueda(evento) {
     evento.preventDefault();
@@ -95,7 +119,7 @@ function crearUrlCiudades(nombreLocalidad) {
 }
 
 async function buscarCiudades(urlCiudades, tieneComa) {
-    $("#listaCiudades").html("<li>Buscando ciudades...</li>");
+    $("#listaCiudades").html("<li>" + crearHtmlCargando("Buscando ciudades...") + "</li>");
     try {
         let respuestaServidor = await fetch(urlCiudades);
         if (!respuestaServidor.ok) {
@@ -159,7 +183,7 @@ function crearUrlTiempoActual(latitudCiudad, longitudCiudad) {
 }
 
 function buscarTiempoActual(urlTiempoActual) {
-    $("#tiempoActual").html("<h3>Tiempo actual</h3><p>Cargando tiempo actual...</p>");
+    $("#tiempoActual").html("<h3>Tiempo actual</h3>" + crearHtmlCargando("Cargando tiempo actual..."));
 
     $.ajax({
         async: true,
@@ -215,7 +239,7 @@ function crearUrlPrevision(latitudCiudad, longitudCiudad) {
 }
 
 function buscarPrevision(urlPrevision) {
-    $("#previsionTiempo").html("<h3>Previsión</h3><p>Cargando previsión...</p>");
+    $("#previsionTiempo").html("<h3>Previsión</h3>" + crearHtmlCargando("Cargando previsión..."));
 
     axios.get(urlPrevision)
         .then(function (respuestaPrevision) {

@@ -51,12 +51,50 @@ h2, h3 {
     margin-top: 8px;
 }
 
-#apiKey,
 #localidad {
     padding: 10px;
     font-size: 0.95rem;
     border: 1px solid #ddd;
     border-radius: 8px;
+}
+
+.campo-con-icono {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.campo-con-icono input {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.95rem;
+    border: none;
+    outline: none;
+}
+
+#botonMostrarClave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 100%;
+    background-color: #f0f8fa;
+    border: none;
+    border-left: 1px solid #ddd;
+    color: #777;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#botonMostrarClave:hover {
+    background-color: #e0f0f5;
+}
+
+#botonMostrarClave.mostrando {
+    background-color: #fff4d9;
+    color: #b8860b;
 }
 
 #botonBuscar {
@@ -106,7 +144,32 @@ h2, h3 {
     font-size: 0.9rem;
 }
 
-/* Tarjeta principal del tiempo actual: icono y temperatura en grande */
+/* Spinner de carga: un círculo con un borde de color que gira, hecho solo con CSS */
+.spinner-carga {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #777;
+    font-size: 0.9rem;
+    padding: 8px 0;
+}
+
+.spinner-carga::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 3px solid #d9f0f5;
+    border-top-color: #2b6777;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .tarjeta-tiempo-principal {
     display: flex;
     align-items: center;
@@ -135,7 +198,6 @@ h2, h3 {
     font-size: 0.95rem;
 }
 
-/* Fila de datos secundarios (humedad, lluvia...) en formato "mini tarjetas" */
 .grid-datos-secundarios {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -163,7 +225,6 @@ h2, h3 {
     color: #2b6777;
 }
 
-/* Previsión: dos tarjetas lado a lado */
 .filas-prevision {
     display: flex;
     gap: 12px;

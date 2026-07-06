@@ -20,7 +20,10 @@
             <h2>Buscar población</h2>
             <form id="formularioBusqueda">
                 <label for="apiKey">Tu API Key de Tomorrow.io</label>
-                <input type="text" id="apiKey" placeholder="Pega aquí tu API Key" autocomplete="off" spellcheck="false">
+                <div class="campo-con-icono">
+                    <input type="password" id="apiKey" placeholder="Pega aquí tu API Key" autocomplete="off" spellcheck="false">
+                    <button type="button" id="botonMostrarClave" aria-label="Mostrar u ocultar la API Key"></button>
+                </div>
 
                 <label for="localidad">Población</label>
                 <input type="text" id="localidad" placeholder="Ej: Madrid" autocomplete="off" spellcheck="false">
