@@ -34,6 +34,25 @@ function obtenerInfoTiempo(codigoTiempo) {
     return INFO_TIEMPO[codigoTiempo] || INFO_TIEMPO[0];
 }
 
+// Busca, dentro de la lista de previsiones por hora, la más cercana a X horas desde ahora
+function buscarPrevisionMasCercanaA(listaPrevisiones, horasObjetivo) {
+    let ahora = new Date();
+    let momentoObjetivo = ahora.getTime() + horasObjetivo * 60 * 60 * 1000;
+
+    let previsionMasCercana = listaPrevisiones[0];
+    let menorDiferencia = Math.abs(new Date(previsionMasCercana.time).getTime() - momentoObjetivo);
+
+    for (let prevision of listaPrevisiones) {
+        let diferenciaActual = Math.abs(new Date(prevision.time).getTime() - momentoObjetivo);
+        if (diferenciaActual < menorDiferencia) {
+            menorDiferencia = diferenciaActual;
+            previsionMasCercana = prevision;
+        }
+    }
+
+    return previsionMasCercana;
+}
+
 $(function () {
     $("#formularioBusqueda").on("submit", gestionarBusqueda);
     $("#listaCiudades").on("click", "li", seleccionarCiudad);
@@ -59,7 +78,6 @@ function gestionarBusqueda(evento) {
         return;
     }
 
-    // Guardamos la key para usarla luego, cuando el usuario pinche una ciudad
     apiKeyActual = apiKeyEscrita;
 
     let urlCiudades = crearUrlCiudades(nombreLocalidad);
@@ -158,16 +176,28 @@ function buscarTiempoActual(urlTiempoActual) {
             let intensidadLluvia = valoresTiempoActual.rainIntensity;
             let textoLluvia = "No llueve";
             if (intensidadLluvia > 0) {
-                textoLluvia = "Sí llueve. Intensidad: " + intensidadLluvia;
+                textoLluvia = "Sí (" + intensidadLluvia + ")";
             }
 
             $("#tiempoActual").html(`
                 <h3>Tiempo actual</h3>
-                <span class="iconoTiempo">${infoTiempo.icono}</span>
-                <p><strong>Temperatura:</strong> ${temperaturaActual} ºC</p>
-                <p><strong>Humedad:</strong> ${humedadActual}%</p>
-                <p><strong>Estado del tiempo:</strong> ${infoTiempo.texto}</p>
-                <p><strong>Lluvia:</strong> ${textoLluvia}</p>
+                <div class="tarjeta-tiempo-principal">
+                    <span class="icono-grande">${infoTiempo.icono}</span>
+                    <div>
+                        <p class="temperatura-grande">${temperaturaActual} ºC</p>
+                        <p class="estado-tiempo-texto">${infoTiempo.texto}</p>
+                    </div>
+                </div>
+                <div class="grid-datos-secundarios">
+                    <div class="mini-dato">
+                        <span class="etiqueta">Humedad</span>
+                        <span class="valor">${humedadActual}%</span>
+                    </div>
+                    <div class="mini-dato">
+                        <span class="etiqueta">Lluvia</span>
+                        <span class="valor">${textoLluvia}</span>
+                    </div>
+                </div>
             `);
         },
         error: function () {
@@ -189,41 +219,43 @@ function buscarPrevision(urlPrevision) {
 
     axios.get(urlPrevision)
         .then(function (respuestaPrevision) {
-            let datosPrevision = respuestaPrevision.data;
-            let listaPrevisiones = datosPrevision.timelines.minutely;
-            let primeraPrevision = listaPrevisiones[0];
-            let ultimaPrevision = listaPrevisiones[listaPrevisiones.length - 1];
+            let listaPrevisiones = respuestaPrevision.data.timelines.hourly;
 
-            let infoPrimeraPrevision = obtenerInfoTiempo(primeraPrevision.values.weatherCode);
-            let infoUltimaPrevision = obtenerInfoTiempo(ultimaPrevision.values.weatherCode);
-
-            let fechaPrimeraPrevision = new Date(primeraPrevision.time).toLocaleString("es-ES");
-            let fechaUltimaPrevision = new Date(ultimaPrevision.time).toLocaleString("es-ES");
-
-            let lluviaPrimeraPrevision = primeraPrevision.values.rainIntensity > 0 ? "Sí llueve" : "No llueve";
-            let lluviaUltimaPrevision = ultimaPrevision.values.rainIntensity > 0 ? "Sí llueve" : "No llueve";
+            let previsionManana = buscarPrevisionMasCercanaA(listaPrevisiones, 24);
+            let previsionPasadoManana = buscarPrevisionMasCercanaA(listaPrevisiones, 48);
 
             $("#previsionTiempo").html(`
                 <h3>Previsión</h3>
-                <div class="bloque-prevision">
-                    <strong>Primera previsión</strong><br>
-                    <span class="iconoTiempo">${infoPrimeraPrevision.icono}</span><br>
-                    Fecha: ${fechaPrimeraPrevision}<br>
-                    Temperatura: ${primeraPrevision.values.temperature} ºC<br>
-                    Estado del tiempo: ${infoPrimeraPrevision.texto}<br>
-                    Lluvia: ${lluviaPrimeraPrevision}
-                </div>
-                <div class="bloque-prevision">
-                    <strong>Última previsión</strong><br>
-                    <span class="iconoTiempo">${infoUltimaPrevision.icono}</span><br>
-                    Fecha: ${fechaUltimaPrevision}<br>
-                    Temperatura: ${ultimaPrevision.values.temperature} ºC<br>
-                    Estado del tiempo: ${infoUltimaPrevision.texto}<br>
-                    Lluvia: ${lluviaUltimaPrevision}
+                <div class="filas-prevision">
+                    ${crearTarjetaPrevision(previsionManana, "Mañana")}
+                    ${crearTarjetaPrevision(previsionPasadoManana, "Pasado mañana")}
                 </div>
             `);
         })
         .catch(function () {
             $("#previsionTiempo").html("<h3>Previsión</h3><p>No se ha podido cargar la previsión.</p>");
         });
+}
+
+// Genera el HTML de una tarjeta de previsión individual, con una etiqueta fija ("Mañana", "Pasado mañana"...)
+function crearTarjetaPrevision(prevision, etiquetaMomento) {
+    let infoTiempoPrevision = obtenerInfoTiempo(prevision.values.weatherCode);
+    let fechaFormateada = new Date(prevision.time).toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+    let textoLluviaPrevision = prevision.values.rainIntensity > 0 ? "Sí llueve" : "No llueve";
+
+    return `
+        <div class="tarjeta-prevision">
+            <p class="momento">${etiquetaMomento}</p>
+            <span class="icono-mediano">${infoTiempoPrevision.icono}</span>
+            <p class="fecha-exacta">${fechaFormateada}</p>
+            <p class="dato-linea"><strong>${prevision.values.temperature} ºC</strong></p>
+            <p class="dato-linea">${infoTiempoPrevision.texto}</p>
+            <p class="dato-linea">${textoLluviaPrevision}</p>
+        </div>
+    `;
 }

@@ -106,18 +106,100 @@ h2, h3 {
     font-size: 0.9rem;
 }
 
-.iconoTiempo {
-    font-size: 2.5rem;
+/* Tarjeta principal del tiempo actual: icono y temperatura en grande */
+.tarjeta-tiempo-principal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #eaf7fb, #ffffff);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+}
+
+.tarjeta-tiempo-principal .icono-grande {
+    font-size: 3.5rem;
     line-height: 1;
 }
 
-#tiempoActual, #previsionTiempo {
-    margin-top: 10px;
+.tarjeta-tiempo-principal .temperatura-grande {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2b6777;
+    margin: 0;
 }
 
-.bloque-prevision {
+.tarjeta-tiempo-principal .estado-tiempo-texto {
+    margin: 4px 0 0 0;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Fila de datos secundarios (humedad, lluvia...) en formato "mini tarjetas" */
+.grid-datos-secundarios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.mini-dato {
     background-color: #f7fbfc;
     border-radius: 10px;
-    padding: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.mini-dato .etiqueta {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.mini-dato .valor {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2b6777;
+}
+
+/* Previsión: dos tarjetas lado a lado */
+.filas-prevision {
+    display: flex;
+    gap: 12px;
     margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.tarjeta-prevision {
+    flex: 1;
+    min-width: 140px;
+    background-color: #f7fbfc;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.tarjeta-prevision .momento {
+    font-weight: 700;
+    color: #2b6777;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.tarjeta-prevision .icono-mediano {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.tarjeta-prevision .fecha-exacta {
+    font-size: 0.75rem;
+    color: #999;
+    margin: 4px 0 8px 0;
+}
+
+.tarjeta-prevision .dato-linea {
+    font-size: 0.85rem;
+    margin: 3px 0;
+    color: #444;
 }
